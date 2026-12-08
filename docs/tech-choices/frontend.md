@@ -91,7 +91,7 @@ Captures dans `poc/frontend/`.
 - Même langage, même client API et mêmes traductions sur les deux clients  
 - Bibliothèques accessibles déjà prêtes pour viser WCAG AA  
 - iOS possible plus tard sans réécriture  
-- Style : Tailwind CSS \+ shadcn/ui (composants Radix accessibles) sur le web, NativeWind sur le mobile pour garder un style cohérent
+- Style : Tailwind CSS \+ shadcn/ui (composants Base UI accessibles) sur le web, NativeWind sur le mobile pour garder un style cohérent
 
 
 ## 8\. Limites
