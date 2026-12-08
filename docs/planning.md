@@ -23,14 +23,22 @@
 | Spotify | Musique d'humeur écoutée | Lancer la musique d'humeur |
 | Google | Mail reçu le week-end | Préparer un brouillon, bloquer un créneau |
 | Microsoft | Avalanche de mails, tâche To Do en retard | Réponse automatique, créer une tâche To Do |
-| GitHub | Issue urgente ouverte | Commenter l'issue, créer une issue |
+| GitHub | Issue urgente ouverte, PR en attente de relecture | Commenter l'issue, créer une issue |
 | Discord | Mot-clé posté dans un salon | Envoyer un message |
 
-5 services en OAuth2, 6 Actions + 8 REActions = 14 (minimum demandé : 5 services, 10 Actions + REActions).
+5 services en OAuth2, 7 Actions + 8 REActions = 15 (minimum demandé : 5 services, 10 Actions + REActions).
 
-**Démo MVP :** mail reçu le week-end (Google) → si l'expéditeur est important → brouillon + créneau Calendar, sinon → brouillon seul.
+## AREA
 
-**Démo finale (4 REActions) :** issue urgente ouverte (GitHub) → si label `bug` → commenter l'issue + message Discord + tâche To Do + créneau Calendar, sinon → commenter l'issue.
+| AREA | Action | Condition | REActions |
+|---|---|---|---|
+| Démo MVP | Mail reçu le week-end (Google) | Expéditeur important | Brouillon + créneau Calendar, sinon brouillon |
+| Relecture oubliée | PR en attente de relecture (GitHub) | – | Message Discord |
+| Issue depuis Discord | Mot-clé `!issue` posté (Discord) | – | Créer une issue (GitHub) |
+| Trop de mails | Avalanche de mails (Microsoft) | – | Réponse automatique (Microsoft) |
+| Tâche oubliée | Tâche To Do en retard (Microsoft) | – | Message Discord |
+| Musique d'humeur | Musique d'humeur écoutée (Spotify) | – | Lancer la musique d'humeur (Spotify) |
+| Démo finale | Issue urgente ouverte (GitHub) | Label `bug` | Commenter l'issue + message Discord + tâche To Do + créneau Calendar, sinon commenter l'issue |
 
 ## Features (10 points, minimum 8)
 
