@@ -1,6 +1,6 @@
 # AREA
 
-Plateforme **AREA** pour un usage plus sobre du numérique au travail : elle protège le temps de repos, amortit les avalanches de mails et adapte la musique à l'humeur de la journée.
+Plateforme **AREA**
 
 > Soutenance MVP le 15 décembre 2026, rendu le 17 janvier 2027, soutenance finale le 20 janvier 2027.
 
