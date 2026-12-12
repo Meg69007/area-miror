@@ -16,12 +16,6 @@
 | Rendu | **17 janv.** | |
 | Soutenance finale | **20 janv.** | |
 
-## Changements depuis la soutenance Plan
-
-| Date | Changement | Pourquoi | Coût |
-|---|---|---|---|
-| 12 déc. | Catalogue (B07), client API généré (F02), APK (D06) et builder complet (F06) passent en P2. En P1, un formulaire fixe pour le workflow de démo (F06a). | À 3 jours du MVP, P1 avait trop de tâches. Le sujet demande un périmètre minimal mais utilisable de bout en bout, et ne demande ni mobile ni builder générique au MVP. | P2 plus chargée : le builder complet et le catalogue arrivent une semaine plus tard. Le formulaire fixe sera remplacé par le builder. |
-
 ## Services
 
 | Service | Actions | REActions |
