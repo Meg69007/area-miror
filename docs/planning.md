@@ -9,12 +9,18 @@
 | Soutenance Plan | **3 déc.** | |
 | **P1 - MVP** | 4 → 14 déc. | Workflow Google avec une condition et deux REActions, ~4 points de features |
 | Soutenance MVP | **15 déc.** | |
-| **P2** | 15 → 21 déc. | OIDC, données entre étapes, Microsoft et Spotify |
+| **P2** | 15 → 21 déc. | OIDC, données entre étapes, Microsoft et Spotify, catalogue et builder complet, APK |
 | **P3** | 22 déc. → 4 janv. | GitHub, Discord, mobile complet, déploiement automatique (fêtes : rythme réduit) |
 | **P4** | 5 → 11 janv. | Sécurité, RGPD, traductions, accessibilité, démo à 4 REActions |
 | **P5** | 12 → 17 janv. | Finitions, doc, tests, post-mortem |
 | Rendu | **17 janv.** | |
 | Soutenance finale | **20 janv.** | |
+
+## Changements depuis la soutenance Plan
+
+| Date | Changement | Pourquoi | Coût |
+|---|---|---|---|
+| 12 déc. | Catalogue (B07), client API généré (F02), APK (D06) et builder complet (F06) passent en P2. En P1, un formulaire fixe pour le workflow de démo (F06a). | À 3 jours du MVP, P1 avait trop de tâches. Le sujet demande un périmètre minimal mais utilisable de bout en bout, et ne demande ni mobile ni builder générique au MVP. | P2 plus chargée : le builder complet et le catalogue arrivent une semaine plus tard. Le formulaire fixe sera remplacé par le builder. |
 
 ## Services
 
@@ -65,7 +71,7 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | B04 | Moteur : une Action → une REAction, interfaces des connecteurs | B01, D02 | P1 |
 | B05 | Planificateur qui vérifie les Actions | B04, D03 | P1 |
 | B06 | Condition à deux branches + plusieurs REActions | B04 | P1 |
-| B07 | Catalogue des services (endpoint lu par les clients) | B04 | P1 |
+| B07 | Catalogue des services (endpoint lu par les clients) | B04 | P2 |
 | B08 | ADR : une fiche par décision (ENG-ADR) | – | P1 → P5 |
 | B09 | Confirmation du compte par e-mail | B02 | P2 |
 | B10 | Connexion avec Google (OIDC) | B02 | P2 |
@@ -84,7 +90,7 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | D03 | File de jobs dans PostgreSQL | D01 | P1 |
 | D04 | Tokens OAuth chiffrés (SEC-CRYPTO) | D02 | P1 |
 | D05 | CI : lint, tests et build sur chaque PR | D01 | P1 |
-| D06 | APK Android construit par Compose | D01, F03 | P1 |
+| D06 | APK Android construit par Compose | D01, F03 | P2 |
 | D07 | Aucun événement traité deux fois (ENG-RETRY) | D03, B05 | P2 |
 | D08 | Réessais avec délai (ENG-RETRY) | D03 | P2 |
 | D09 | Doc : modèle de données, modèle de workflow et gestion des échecs | D02, B06 | P2 |
@@ -112,11 +118,12 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | ID | Tâche | Dépend de | Quand |
 |---|---|---|---|
 | F01 | Projet web (Vite, Tailwind, shadcn) | – | P1 |
-| F02 | Client API généré depuis l'OpenAPI | B03 | P1 |
+| F02 | Client API généré depuis l'OpenAPI | B03 | P2 |
 | F03 | Projet mobile (Expo, NativeWind) | – | P1 |
-| F04 | Inscription et connexion (web) | F02, B02 | P1 |
+| F04 | Inscription et connexion (web) | B02 | P1 |
 | F05 | Écran Services (web) | P03 | P1 |
-| F06 | Builder : Action, condition et plusieurs REActions (web) | F02, B06, B07 | P1 |
+| F06a | Formulaire du workflow de démo + liste des workflows (web) | B06 | P1 |
+| F06 | Builder : Action, condition et plusieurs REActions (web) | F02, B07, F06a | P2 |
 | F07 | Références de données dans le builder (`{{trigger.x}}`) | F06, B11 | P2 |
 | F08 | Connexion et Services (mobile) | F03, F02 | P2 |
 | F09 | Adresse du serveur configurable (mobile) | F03 | P2 |
