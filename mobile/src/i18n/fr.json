@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "label": "Navigation principale",
+    "services": "Services",
+    "workflows": "Workflows"
+  },
+  "language": {
+    "switch": "FR",
+    "switchLabel": "Passer en anglais"
+  },
+  "login": {
+    "title": "Connexion"
+  },
+  "register": {
+    "title": "Inscription"
+  },
+  "services": {
+    "title": "Services"
+  },
+  "workflows": {
+    "title": "Workflows"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l'accueil"
+  }
+}
