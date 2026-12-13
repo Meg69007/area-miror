@@ -14,7 +14,7 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     /**
-     * Créer un compte et renvoyer un token.
+     * Create an account and return a token
      */
     public function register(Request $request): JsonResponse
     {
@@ -33,7 +33,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Se connecter avec e-mail et mot de passe, et renvoyer un token.
+     * Log in with email and password and return a token.
      */
     public function login(Request $request): JsonResponse
     {
@@ -59,7 +59,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Se déconnecter : supprime uniquement le token utilisé pour cette requête.
+     * revoke only the token used for this request.
      */
     public function logout(Request $request): Response
     {
@@ -69,7 +69,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Renvoyer l'utilisateur connecté.
+     * Return the authenticated user.
      */
     public function me(Request $request): JsonResponse
     {
