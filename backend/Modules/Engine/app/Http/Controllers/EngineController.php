@@ -12,45 +12,48 @@ class EngineController extends Controller
      */
     public function index()
     {
-        return view('engine::index');
-    }
+        //
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('engine::create');
+        return response()->json([]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request) {}
+    public function store(Request $request)
+    {
+        //
+
+        return response()->json([]);
+    }
 
     /**
      * Show the specified resource.
      */
     public function show($id)
     {
-        return view('engine::show');
-    }
+        //
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit($id)
-    {
-        return view('engine::edit');
+        return response()->json([]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id) {}
+    public function update(Request $request, $id)
+    {
+        //
+
+        return response()->json([]);
+    }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id) {}
+    public function destroy($id)
+    {
+        //
+
+        return response()->json([]);
+    }
 }
