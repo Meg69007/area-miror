@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/connectors",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Connectors\\": "app/",
+            "Modules\\Connectors\\Database\\Factories\\": "database/factories/",
+            "Modules\\Connectors\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Connectors\\Tests\\": "tests/"
+        }
+    }
+}

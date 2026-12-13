@@ -1,0 +1,7 @@
+{
+    "Accounts": true,
+    "Services": true,
+    "Workflows": true,
+    "Engine": true,
+    "Connectors": true
+}
