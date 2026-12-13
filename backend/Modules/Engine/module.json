@@ -1,0 +1,11 @@
+{
+    "name": "Engine",
+    "alias": "engine",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Engine\\Providers\\EngineServiceProvider"
+    ],
+    "files": []
+}

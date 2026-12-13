@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/engine",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Engine\\": "app/",
+            "Modules\\Engine\\Database\\Factories\\": "database/factories/",
+            "Modules\\Engine\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Engine\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Connectors",
+    "alias": "connectors",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Connectors\\Providers\\ConnectorsServiceProvider"
+    ],
+    "files": []
+}
