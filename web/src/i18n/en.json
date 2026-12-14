@@ -2,7 +2,8 @@
   "nav": {
     "label": "Main navigation",
     "services": "Services",
-    "workflows": "Workflows"
+    "workflows": "Workflows",
+    "logout": "Log out"
   },
   "language": {
     "switch": "EN",
