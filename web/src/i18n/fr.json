@@ -30,7 +30,16 @@
     "error": "Inscription impossible, réessaie plus tard."
   },
   "services": {
-    "title": "Services"
+    "title": "Services",
+    "google": "Google",
+    "googleDescription": "Gmail et Google Agenda",
+    "connected": "Connecté",
+    "notConnected": "Non connecté",
+    "reconnect": "Reconnexion nécessaire",
+    "connect": "Connecter",
+    "connectSuccess": "Google est connecté.",
+    "connectError": "La connexion à Google a échoué. Réessaie.",
+    "disconnect": "Déconnecter"
   },
   "workflows": {
     "title": "Workflows"
