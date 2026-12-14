@@ -75,20 +75,25 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | B14 | Doc testée en CI (Schemathesis) | B03, D05 | P3 |
 | B15 | Durcissement de la connexion (SEC-AUTH) | B02 | P4 |
 
-### Gabriel - Base de données et sécurité
+### Gabriel - Base de données, sécurité, back
 
 | ID | Tâche | Dépend de | Quand |
 |---|---|---|---|
 | D01 | Docker Compose (api, worker, planificateur, PostgreSQL, web) | – | P1 |
-| D02 | Modèle de données + migrations | B01 | P1 |
-| D03 | File de jobs dans PostgreSQL | D01 | P1 |
-| D04 | Tokens OAuth chiffrés (SEC-CRYPTO) | D02 | P1 |
-| D05 | CI : lint, tests et build sur chaque PR | D01 | P1 |
+| D02 | Modèle de données + migrations, avec les règles en base (un seul déclencheur, suppression en cascade) | B01 | P1 |
+| D03 | File de jobs dans PostgreSQL, worker séparé | D02 | P1 |
+| D04 | Tokens OAuth chiffrés, clé hors du dépôt et de la base (SEC-CRYPTO) | D02 | P1 |
+| D05 | CI : lint, tests et build sur chaque PR | B01, F01, F03 | P1 |
 | D06 | APK Android construit par Compose | D01, F03 | P2 |
-| D07 | Aucun événement traité deux fois (ENG-RETRY) | D03, B05 | P2 |
-| D08 | Réessais avec délai (ENG-RETRY) | D03 | P2 |
-| D09 | Doc : modèle de données, modèle de workflow et gestion des échecs | D02, B06 | P2 |
-| D10 | Déploiement automatique sans étape manuelle | D01, D05 | P3 |
+| D07 | Aucun événement traité deux fois : identifiant unique par événement, dernier élément vu par hook, événement et job enregistrés ensemble | D03, B05 | P1 |
+| D08 | Réessais automatiques avec délais croissants, réglables en configuration (ENG-RETRY) | D03 | P2 |
+| D09 | Une REAction déjà faite n'est pas refaite pendant un réessai (ENG-RETRY) | D08, B06 | P2 |
+| D10 | Runs en échec mis de côté, consultables et relançables (ENG-RETRY) | D08 | P2 |
+| D11 | Test : worker coupé en pleine tâche → rien de perdu, rien en double | D07, D09 | P2 |
+| D12 | Doc : modèle de données, modèle de workflow et gestion des échecs | D02, B06, D10 | P2 |
+| D13 | Déploiement automatique sans étape manuelle | D01, D05 | P3 |
+| D14 | SEC-CRYPTO : dump avant / après, rotation de clé, token modifié refusé, aucun token dans les logs, fiche de preuve | D04, P04 | P4 |
+| D15 | Durée de conservation des exécutions appliquée automatiquement (avec P12, SEC-GDPR) | D02 | P4 |
 
 ### Pierre - API externes
 

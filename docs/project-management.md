@@ -4,9 +4,9 @@
 
 | Membre | Rôle | S'occupe de |
 |---|---|---|
-| Mathieu | Back-end | Serveur Laravel, API et sa doc OpenAPI, connexion des utilisateurs, services (Google, GitHub…) |
-| Gabriel | Base de données | PostgreSQL, modèle de données, file de jobs, Docker Compose, CI |
-| Pierre | IA | Extension navigateur, calcul de l'empreinte, service AI Footprint |
+| Gabriel | Base de données, sécurité, back | PostgreSQL, modèle de données, file de jobs, Docker Compose, CI |
+| Mathieu | Back et sécurité | Projet Laravel, moteur de workflow, API et doc OpenAPI, connexion des utilisateurs |
+| Pierre | API externes | Connecteurs Google, Microsoft, Spotify, GitHub, Discord |
 | Hugo | Front-end | Site web (React), app mobile (React Native), traductions, accessibilité |
 
 Chacun garde un œil sur le serveur : tout le monde doit pouvoir expliquer une décision d'architecture à la soutenance.
@@ -66,7 +66,6 @@ docs: add frontend technology choice
 
 | Risque | Ce qu'on fait |
 |---|---|
-| L'APK ne se construit pas dans Docker | On le teste en semaine 2. Plan B : Flutter |
-| La partie IA prend trop de temps | On fait d'abord le socle commun, l'agent léger passe en bonus |
+| L'APK ne se construit pas dans Docker | On le teste avant le MVP. Plan B : Flutter |
 | Un service externe tombe pendant la démo | On enregistre une vidéo de secours |
 | Le travail repose sur une seule personne | On revoit la répartition chaque semaine |
