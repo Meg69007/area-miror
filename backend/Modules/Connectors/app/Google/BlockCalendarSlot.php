@@ -4,6 +4,7 @@ namespace Modules\Connectors\Google;
 
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
+use Modules\Engine\Contracts\Reaction;
 
 /**
  * REAction (Google): "Block a time slot" in the user's main calendar.
@@ -12,7 +13,7 @@ use InvalidArgumentException;
  * description (optional). Without start, the slot is put on the next weekday
  * at 9:00: the moment to handle what came in during the weekend.
  */
-class BlockCalendarSlot
+class BlockCalendarSlot implements Reaction
 {
     public function __construct(private readonly GoogleClient $google) {}
 

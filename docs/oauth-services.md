@@ -51,6 +51,8 @@ Connecteur Google (`Modules/Connectors/app/Google`) :
 | `CreateGmailDraft` | REAction | `to`, `subject`, `body`, `thread_id?`, `in_reply_to?` | `{ draft_id }` |
 | `BlockCalendarSlot` | REAction | `title`, `start?` (ISO 8601), `duration_minutes?` (30), `description?` | `{ event_id, link, start }`. Sans `start`, le créneau est mis au prochain jour ouvré à 9 h |
 
+Les deux REActions implémentent `Modules\Engine\Contracts\Reaction` (ADR 2) : le moteur (`WorkflowRunner`) les appelle sans savoir que c'est Google. Le moteur passe tous les paramètres sous forme de texte, et les REActions les convertissent elles-mêmes (par exemple `"45"` → 45 minutes). `GoogleWorkflowTest` fait tourner le workflow de démo avec les vraies classes Google.
+
 Le fuseau horaire utilisé (pour « le week-end » et « 9 h ») est `CONNECTORS_TIMEZONE`, par défaut `Europe/Paris`.
 
 ## Les secrets (SYS-SECRETS)
