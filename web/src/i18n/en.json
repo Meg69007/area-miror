@@ -30,7 +30,16 @@
     "error": "Sign up failed, please try again later."
   },
   "services": {
-    "title": "Services"
+    "title": "Services",
+    "google": "Google",
+    "googleDescription": "Gmail and Google Calendar",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "reconnect": "Reconnection required",
+    "connect": "Connect",
+    "connectSuccess": "Google is connected.",
+    "connectError": "Connecting to Google failed. Please try again.",
+    "disconnect": "Disconnect"
   },
   "workflows": {
     "title": "Workflows"
