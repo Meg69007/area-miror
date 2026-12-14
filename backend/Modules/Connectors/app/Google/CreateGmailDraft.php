@@ -3,6 +3,7 @@
 namespace Modules\Connectors\Google;
 
 use InvalidArgumentException;
+use Modules\Engine\Contracts\Reaction;
 
 /**
  * REAction (Google): "Prepare a draft" in Gmail. Nothing is sent: the user
@@ -11,7 +12,7 @@ use InvalidArgumentException;
  * Parameters: to, subject, body, and optionally thread_id + in_reply_to to
  * answer inside an existing conversation.
  */
-class CreateGmailDraft
+class CreateGmailDraft implements Reaction
 {
     public function __construct(private readonly GoogleClient $google) {}
 
