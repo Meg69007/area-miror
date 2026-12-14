@@ -4,9 +4,9 @@ Chaque membre étudie une question technique. À la soutenance, il explique le p
 
 | Membre | Partie | Question |
 |---|---|---|
-| Mathieu | Back-end | Comment garder la doc de l'API identique au code ? |
-| Gabriel | Base de données | Comment ne perdre ni répéter aucun événement ? |
-| Pierre | IA | Comment calculer une empreinte avec des chiffres fiables ? |
+| Mathieu | Back et sécurité | Comment garder la doc de l'API identique au code ? |
+| Gabriel | Base de données, sécurité, back | Comment ne perdre ni répéter aucun événement ? |
+| Pierre | API externes | Comment empêcher une réaction de relancer sa propre Action ? |
 | Hugo | Front-end | Comment se connecter avec Google ou GitHub sur mobile ? |
 
 ## Mathieu - Doc de l'API à jour
@@ -19,10 +19,10 @@ Chaque membre étudie une question technique. À la soutenance, il explique le p
 - **Pistes :** file de jobs Laravel dans PostgreSQL, sauvegarde du dernier événement vu, identifiant unique par événement.
 - **Preuve :** on coupe le worker pendant une tâche, on le relance, et rien n'est perdu ni fait en double.
 
-## Pierre - Empreinte fiable
-- **Problème :** l'extension ne voit pas le nombre exact de tokens ni le datacenter utilisé.
-- **Pistes :** utiliser EcoLogits (Python, donc un petit service à côté de Laravel), afficher une fourchette, distinguer mesuré et estimé.
-- **Preuve :** comparer l'estimation de l'extension avec le vrai nombre de tokens sur plusieurs prompts.
+## Pierre - Pas de boucle entre réactions et Actions
+- **Problème :** certaines réactions produisent exactement ce qu'une Action surveille. La musique lancée par le produit est une « musique d'humeur écoutée », et notre réponse automatique fait répondre les autres, ce qui grossit « l'avalanche de mails ». Sans protection, le workflow tourne en boucle.
+- **Pistes :** garder la trace de ce que le produit a lui-même déclenché et l'ignorer dans les hooks, reconnaître les réponses automatiques reçues, ne déclencher qu'une fois par avalanche.
+- **Preuve :** lancer une musique d'humeur par un workflow ne relance pas le workflow ; une réponse automatique reçue n'est pas comptée dans l'avalanche.
 
 ## Hugo - Connexion sur mobile
 - **Problème :** Google et GitHub renvoient vers une adresse fixe, alors que l'adresse du serveur de l'app peut changer.
