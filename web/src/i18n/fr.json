@@ -9,7 +9,13 @@
     "switchLabel": "Passer en anglais"
   },
   "login": {
-    "title": "Connexion"
+    "title": "Connexion",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "error": "E-mail ou mot de passe incorrect.",
+    "noAccount": "Pas encore de compte ?",
+    "toRegister": "S'inscrire"
   },
   "register": {
     "title": "Inscription"

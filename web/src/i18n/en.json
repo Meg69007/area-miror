@@ -9,7 +9,13 @@
     "switchLabel": "Switch to French"
   },
   "login": {
-    "title": "Log in"
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in",
+    "error": "Wrong email or password.",
+    "noAccount": "No account yet?",
+    "toRegister": "Sign up"
   },
   "register": {
     "title": "Sign up"
