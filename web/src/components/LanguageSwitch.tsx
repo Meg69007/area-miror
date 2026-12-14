@@ -18,6 +18,7 @@ export function LanguageSwitch() {
             size="sm"
             aria-label={t("language.switchLabel")}
             onClick={switchLanguage}
+            className=" bg-blue-900 hover:bg-blue-800"
         >
             {t("language.switch")}
         </Button>

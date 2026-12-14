@@ -2,17 +2,32 @@
   "nav": {
     "label": "Main navigation",
     "services": "Services",
-    "workflows": "Workflows"
+    "workflows": "Workflows",
+    "logout": "Log out"
   },
   "language": {
     "switch": "EN",
     "switchLabel": "Switch to French"
   },
   "login": {
-    "title": "Log in"
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in",
+    "error": "Wrong email or password.",
+    "noAccount": "No account yet?",
+    "toRegister": "Sign up"
   },
   "register": {
-    "title": "Sign up"
+    "title": "Sign up",
+    "name": "Name",
+    "hasAccount": "Already have an account? ",
+    "toLogin": "Log in",
+    "passwordConfirmation": "Confirm password",
+    "submit": "Sign up",
+    "emailError": "This email is invalid or already taken.",
+    "passwordError": "At least 8 characters.",
+    "error": "Sign up failed, please try again later."
   },
   "services": {
     "title": "Services"
