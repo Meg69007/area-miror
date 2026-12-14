@@ -18,7 +18,15 @@
     "toRegister": "S'inscrire"
   },
   "register": {
-    "title": "Inscription"
+    "title": "Inscription",
+    "name": "Nom",
+    "hasAccount": "Déjà un compte ? ",
+    "toLogin": "Se connecter",
+    "passwordConfirmation": "Confirmer le mot de passe",
+    "submit": "S'inscrire",
+    "emailError": "Cet e-mail est invalide ou déjà utilisé.",
+    "passwordError": "Au moins 8 caractères.",
+    "error": "Inscription impossible, réessaie plus tard."
   },
   "services": {
     "title": "Services"

@@ -18,7 +18,15 @@
     "toRegister": "Sign up"
   },
   "register": {
-    "title": "Sign up"
+    "title": "Sign up",
+    "name": "Name",
+    "hasAccount": "Already have an account? ",
+    "toLogin": "Log in",
+    "passwordConfirmation": "Confirm password",
+    "submit": "Sign up",
+    "emailError": "This email is invalid or already taken.",
+    "passwordError": "At least 8 characters.",
+    "error": "Sign up failed, please try again later."
   },
   "services": {
     "title": "Services"
