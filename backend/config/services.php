@@ -35,4 +35,55 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | AREA - OAuth2 apps of the connected services (SYS-SECRETS)
+    |--------------------------------------------------------------------------
+    |
+    | Real values live only in .env (ignored by Git). .env.example lists the
+    | same variables with fake values. Each redirect URI must also be declared
+    | in the provider's developer console, see docs/oauth-services.md.
+    |
+    */
+
+    'oauth' => [
+        // Where the browser is sent back after the OAuth callback.
+        'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+        // How long a "connect" link stays valid, in seconds.
+        'state_ttl' => 600,
+    ],
+
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('APP_URL').'/api/v1/services/google/callback',
+    ],
+
+    'microsoft' => [
+        'client_id' => env('MICROSOFT_CLIENT_ID'),
+        'client_secret' => env('MICROSOFT_CLIENT_SECRET'),
+        'redirect' => env('APP_URL').'/api/v1/services/microsoft/callback',
+        'tenant' => env('MICROSOFT_TENANT', 'common'),
+    ],
+
+    'spotify' => [
+        'client_id' => env('SPOTIFY_CLIENT_ID'),
+        'client_secret' => env('SPOTIFY_CLIENT_SECRET'),
+        'redirect' => env('APP_URL').'/api/v1/services/spotify/callback',
+    ],
+
+    'github' => [
+        'client_id' => env('GITHUB_CLIENT_ID'),
+        'client_secret' => env('GITHUB_CLIENT_SECRET'),
+        'redirect' => env('APP_URL').'/api/v1/services/github/callback',
+    ],
+
+    'discord' => [
+        'client_id' => env('DISCORD_CLIENT_ID'),
+        'client_secret' => env('DISCORD_CLIENT_SECRET'),
+        'redirect' => env('APP_URL').'/api/v1/services/discord/callback',
+        // Reading and posting in channels needs a bot, not the user's OAuth token.
+        'bot_token' => env('DISCORD_BOT_TOKEN'),
+    ],
+
 ];
