@@ -13,12 +13,18 @@ export function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const navigate = useNavigate()
+  const [error, setError] = useState(false)
 
   async function handle_submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = await api("/auth/login", "POST", { email, password })
-    localStorage.setItem("token", data.token)
-    navigate("/workflows")
+    setError(false)
+    try {
+      const data = await api("/auth/login", "POST", { email, password })
+      localStorage.setItem("token", data.token)
+      navigate("/workflows")
+    } catch {
+      setError(true)
+    }
   }
 
   return (
@@ -47,6 +53,10 @@ export function LoginPage() {
             onChange={(event) => setPassword(event.target.value)}
           />
         </div>
+
+        {error && (
+          <p role="alert" className="text-red-600">{t("login.error")}</p>
+        )}
 
         <Button type="submit" size="lg" className="text-xl bg-blue-900 hover:bg-blue-800">{t("login.submit")}</Button>
 
