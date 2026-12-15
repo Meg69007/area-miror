@@ -1,0 +1,86 @@
+name: area
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 2s
+      retries: 30
+
+  migrate:
+    build: ./backend
+    image: area-backend
+    env_file: .env
+    command: ["php", "artisan", "migrate", "--force"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: area-backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/up"]
+      interval: 5s
+      retries: 20
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    image: area-backend
+    restart: unless-stopped
+    env_file: .env
+    command: ["php", "artisan", "queue:work", "--sleep=1"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  scheduler:
+    image: area-backend
+    restart: unless-stopped
+    env_file: .env
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  mobile:
+    build: ./mobile
+    volumes:
+      - apk:/apk
+
+  web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: http://localhost:8080/api/v1
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    volumes:
+      - apk:/usr/share/nginx/apk:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      mobile:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  apk:
