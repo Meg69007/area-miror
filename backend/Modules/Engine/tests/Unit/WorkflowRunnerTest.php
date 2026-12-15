@@ -46,7 +46,7 @@ class WorkflowRunnerTest extends TestCase
     public function test_important_sender_gets_draft_and_calendar(): void
     {
         $draft = new FakeReaction(['draft_id' => 'd-42']);
-        $calendar = new FakeReaction();
+        $calendar = new FakeReaction;
         $runner = new WorkflowRunner(['draft' => $draft, 'calendar' => $calendar]);
 
         $result = $runner->run($this->demo(), 1, ['from_email' => 'boss@example.com', 'subject' => 'Budget']);
@@ -61,7 +61,7 @@ class WorkflowRunnerTest extends TestCase
     public function test_other_sender_gets_only_a_draft(): void
     {
         $draft = new FakeReaction(['draft_id' => 'd-1']);
-        $calendar = new FakeReaction();
+        $calendar = new FakeReaction;
         $runner = new WorkflowRunner(['draft' => $draft, 'calendar' => $calendar]);
 
         $result = $runner->run($this->demo(), 1, ['from_email' => 'someone@example.com', 'subject' => 'Hi']);
@@ -73,7 +73,7 @@ class WorkflowRunnerTest extends TestCase
 
     public function test_a_broken_reaction_stops_the_run(): void
     {
-        $runner = new WorkflowRunner(['broken' => new FakeReaction([], true), 'draft' => new FakeReaction()]);
+        $runner = new WorkflowRunner(['broken' => new FakeReaction([], true), 'draft' => new FakeReaction]);
         $workflow = ['reactions' => [
             ['id' => 'n1', 'type' => 'broken', 'params' => []],
             ['id' => 'n2', 'type' => 'draft', 'params' => []],
@@ -87,7 +87,7 @@ class WorkflowRunnerTest extends TestCase
 
     public function test_four_reactions_in_a_row(): void
     {
-        $draft = new FakeReaction();
+        $draft = new FakeReaction;
         $runner = new WorkflowRunner(['draft' => $draft]);
         $node = fn ($id) => ['id' => $id, 'type' => 'draft', 'params' => []];
 
