@@ -53,6 +53,28 @@
 
 Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 
+## État au MVP (15 déc.)
+
+| Membre | Fait | Reporté en P2 |
+|---|---|---|
+| Mathieu | B01, B02, B03, B04, B06, B08 (3 ADR), commande `workflows:run` pour lancer la démo | B05, B16 |
+| Gabriel | D01, D02, D03, D04, D05, D06, D07, D08 | – |
+| Pierre | P02, P03, P04 | – |
+| Hugo | F01, F03, F04, F05, F06a | F06b |
+
+Features au MVP : ENG-ADR (3 ADR), SEC-CRYPTO (tokens chiffrés, rotation de clé), SYS-SECRETS (`.env.example`, scan des secrets en CI) = 4 points.
+
+## Changements depuis la soutenance Plan
+
+En avance l'APK construit par Compose (D06) et les réessais (D08) étaient prévus en P2 et P4. Ils sont faits au MVP parce que Gabriel a monté l'infrastructure d'un bloc: Compose, CI, modèle de données et jobs.
+
+En retard le moteur exécute le workflow de démo (condition à deux branches, puis les REActions dans l'ordre), mais deux morceaux manquent pour qu'il tourne tout seul :
+- l'API des workflows (B16, nouvelle tâche) : la page Workflows garde donc sa liste dans la page, en attendant F06b ;
+- le planificateur qui vérifie les Actions (B05, passé de P1 à P2) : à la place, la commande `workflows:run` lance la démo à la main.
+
+La raison : le moteur et les REActions Google ont été finis tard (14 et 15 déc) et on a préféré un bout en bout qui marche et qui est testé plutôt qu'une API à moitié faite.
+
+
 ## Tâches
 
 ### Mathieu - Back
@@ -63,7 +85,7 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | B02 | Inscription et connexion (Sanctum) | B01, D02 | P1 |
 | B03 | Doc OpenAPI générée (Scramble) | B01 | P1 |
 | B04 | Moteur : une Action → une REAction, interfaces des connecteurs | B01, D02 | P1 |
-| B05 | Planificateur qui vérifie les Actions | B04, D03 | P1 |
+| B05 | Planificateur qui vérifie les Actions | B04, D03 | P2 |
 | B06 | Condition à deux branches + plusieurs REActions | B04 | P1 |
 | B07 | Catalogue des services (endpoint lu par les clients) | B04 | P2 |
 | B08 | ADR : une fiche par décision (ENG-ADR) | – | P1 → P5 |
@@ -74,6 +96,7 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | B13 | Tests d'architecture (Pest) | B01 | P2 |
 | B14 | Doc testée en CI (Schemathesis) | B03, D05 | P3 |
 | B15 | Durcissement de la connexion (SEC-AUTH) | B02 | P4 |
+| B16 | API des workflows : enregistrer, lister, supprimer (`/workflows`) | B06, D02 | P2 |
 
 ### Gabriel - Base de données, sécurité, back
 
@@ -122,7 +145,8 @@ Au MVP : ENG-ADR + SEC-CRYPTO + SYS-SECRETS = 4 points avancés (1/3 demandé).
 | F04 | Inscription et connexion (web) | B02 | P1 |
 | F05 | Écran Services (web) | P03 | P1 |
 | F06a | Formulaire du workflow de démo + liste des workflows (web) | B06 | P1 |
-| F06 | Builder : Action, condition et plusieurs REActions (web) | F02, B07, F06a | P2 |
+| F06b | Page Workflows branchée sur l'API (liste gardée après rechargement) | F06a, B16 | P2 |
+| F06 | Builder : Action, condition et plusieurs REActions (web) | F02, B07, F06b | P2 |
 | F07 | Références de données dans le builder (`{{trigger.x}}`) | F06, B11 | P2 |
 | F08 | Connexion et Services (mobile) | F03, F02 | P2 |
 | F09 | Adresse du serveur configurable (mobile) | F03 | P2 |
