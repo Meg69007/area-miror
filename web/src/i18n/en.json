@@ -42,7 +42,11 @@
     "disconnect": "Disconnect"
   },
   "workflows": {
-    "title": "Workflows"
+    "title": "Workflows",
+    "description": "When I get an email on the weekend: if the sender is important, a reply draft and a calendar slot; otherwise, just a draft.",
+    "senders": "Important senders (comma separated)",
+    "create": "Create workflow",
+    "list": "My workflows"
   },
   "notFound": {
     "title": "Page not found",

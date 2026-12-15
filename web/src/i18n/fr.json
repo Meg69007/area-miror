@@ -42,7 +42,11 @@
     "disconnect": "Déconnecter"
   },
   "workflows": {
-    "title": "Workflows"
+    "title": "Workflows",
+    "description": "Quand je reçois un mail le week-end : si l'expéditeur est important, un brouillon de réponse et un créneau dans l'agenda ; sinon, juste un brouillon.",
+    "senders": "Expéditeurs importants (séparés par des virgules)",
+    "create": "Créer le workflow",
+    "list": "Mes workflows"
   },
   "notFound": {
     "title": "Page introuvable",
